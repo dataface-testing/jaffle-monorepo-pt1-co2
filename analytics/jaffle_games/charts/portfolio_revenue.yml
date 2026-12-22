@@ -1,0 +1,25 @@
+notes: >
+  Monthly portfolio net revenue exported from mart_studio_kpis. This CSV is a
+  snapshot; refresh it after rebuilding the local DuckDB mart.
+
+queries:
+  monthly_revenue:
+    sql: |
+      SELECT activity_month, net_revenue_usd
+      FROM monthly_revenue
+      ORDER BY activity_month
+    source: portfolio_revenue
+    formats:
+      net_revenue_usd: currency
+
+charts:
+  portfolio_net_revenue:
+    type: line
+    query: monthly_revenue
+    title: Monthly net revenue
+    subtitle: All titles; August 2026 is month-to-date through August 5
+    x: activity_month
+    y: net_revenue_usd
+
+rows:
+  - cols: [portfolio_net_revenue]
